@@ -28,6 +28,19 @@ Configure these GitHub Actions repository variables:
 
 No long-lived Google service-account key is required or expected.
 
+## Scripted setup (owner)
+
+[`scripts/setup_drive_ingress_wif.sh`](../../scripts/setup_drive_ingress_wif.sh) covers every requirement below except sharing the Drive folder. It prints the plan by default and changes nothing until you add `--apply`:
+
+```bash
+./scripts/setup_drive_ingress_wif.sh <google-cloud-project-id>          # show the plan
+./scripts/setup_drive_ingress_wif.sh <google-cloud-project-id> --apply  # do it
+```
+
+You need `gcloud` signed in with IAM admin rights on the project, and `gh` signed in with admin rights on this repository. Trust is limited by numeric repository and owner ID **and** to `drive_ingress.yml` on `main`, so other workflows, branches and repositories cannot use it. Because of that, start the proof run from `main`.
+
+The script has been tested in plan mode only. `--apply` has not been run against a real project.
+
 ## Google-side requirements
 
 1. Create or select a Google Cloud project.
@@ -48,7 +61,7 @@ Sharing the folder is essential: Google Cloud IAM permission does not itself gra
 
 `.github/workflows/drive_ingress.yml`:
 
-- runs manually and every 6 hours;
+- runs only when started by hand (`workflow_dispatch`);
 - requests only `https://www.googleapis.com/auth/drive.readonly`;
 - recursively lists metadata under the handover folder;
 - downloads no document contents;
