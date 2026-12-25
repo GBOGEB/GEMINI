@@ -1,0 +1,35 @@
+{
+  "schema": "gmi.w2.source_run_corpus.v1",
+  "authority_transfer": false,
+  "owner_signed": false,
+  "changed_replay_owner_decision": "PENDING",
+  "provenance": "Written by each PR's own test helper at the pinned head, executed 2026-12-25. Real historical code output, not packages an owner sent.",
+  "packages": {
+    "pr41": {
+      "source_head_sha": "e8481490ffa1ac3f9f037cab1feeac3a4ff47c1e",
+      "broker_blob": "a782c7923ef8c6e53ab3003940c637568081f68d",
+      "helper_blob": "22983c354f58e039a7d5fc52617d3ae854451dc7",
+      "helper": "tests/test_proposal_broker.py::make_case",
+      "manifest_digest": "d34ac5d7006798c97c8e809cfa5288d7d8b22e58fa58766ab4bc65f986f0c61b",
+      "verdict_at_source": "CLEAN",
+      "changed_session_at_source": "HOLD: SESSION_REUSE_OR_INVALID_IDEMPOTENCY",
+      "files": {
+        "GMI-TEST-PROPOSAL/ARTIFACTS/replacement.txt": "16d417071faaa57e882e7042f2c489186ff4af717f4691e01ac649f88bd102d3",
+        "GMI-TEST-PROPOSAL/MANIFEST/manifest.yaml": "2e4661aedb2f4ae9005e612c9dabde54f434e7dfccd5a5cac815ba4d37655f62"
+      }
+    },
+    "pr40": {
+      "source_head_sha": "d875206aa51bf7617edd528e3677d085bbb2f5a7",
+      "broker_blob": "1cec22988a8fc44aa7d3134af73a58177c0c9d2f",
+      "helper_blob": "ca59e489411867069665899faed0a42861b4df33",
+      "helper": "tests/test_proposal_broker.py::_proposal",
+      "manifest_digest": "2f8456871fc124d33c6a1fcaa21a13da6a7203a7f88d8d8978eceeb204a7df5c",
+      "verdict_at_source": "CLEAN",
+      "changed_session_at_source": "PLAN",
+      "files": {
+        "GMI-TEST-PROPOSAL/CHANGES/change_0.txt": "fa5dc15d5db6da832283741473d1b25216eceb8be29835aee6f969fd8cfae140",
+        "GMI-TEST-PROPOSAL/MANIFEST/manifest.yaml": "093ba50245055954ca755e85032eefe668ba5d532117631d57ca3d3d74fe515e"
+      }
+    }
+  }
+}

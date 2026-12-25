@@ -14,3 +14,18 @@
 3. Bind one owner-approved wire/version contract to the observed exact-source native W1 snapshot, W2 corpus, GEMINI main protection and independent review. Record the source evidence in issue #44 and the Hub B09/B26 ledger.
 
 The fixture set is intentionally standalone and must not alter `src/proposal_broker.py`, `src/handover_batch.py`, Google Drive ACL, GitHub protection or any default branch. `formal_credit_delta=0`, `authority_transfer=false`, `hosted_IC3=false`, `merge_admission=HOLD`.
+
+## Source-run corpus and replay results (2026-12-25)
+
+`tests/fixtures/gmi_wire/source_run/` holds two packages written by the real historical code: #41 at `e8481490` and #40 at `d875206a`, each through its own test helper. `SOURCE_RUN_RECEIPT.json` pins the source blobs, file SHA-256 values, manifest digests and the verdict each version gave. They are real code output, not packages an owner sent.
+
+| Case | #41 code | Current broker |
+|---|---|---|
+| #41 package | `CLEAN` | `REJECT` / `AMBIGUOUS_LEGACY_PROFILE` |
+| #40 package | not run | parses as canonical |
+| Same session, changed digest | `HOLD` / `SESSION_REUSE_OR_INVALID_IDEMPOTENCY` | `PLAN` |
+| Latest package resent | `NOOP_DUPLICATE` (by source reading) | `SKIP` |
+| A, then B, then old A resent; B not merged | `HOLD` (by source reading) | **`PLAN`, superseding B** |
+| Same, after B is merged | not run | `REJECT` / `CONFLICT` |
+
+**Known gap for decision R-01.** The ledger keeps only the latest digest per session, so the broker cannot tell an old package from a new revision. The effect today is limited to an offline draft plan: nothing is pushed. R-01 Option A ("no automatic resurrection of prior work") is therefore not what the current code does; choosing it needs a broker change that remembers superseded digests and rejects them.

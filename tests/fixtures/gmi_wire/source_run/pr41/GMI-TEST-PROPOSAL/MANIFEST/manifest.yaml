@@ -1,0 +1,25 @@
+schema_version: 1
+session_id: GMI-TEST-PROPOSAL
+source_agent: Synthetic test agent
+generated_at: '2026-11-09T00:00:00Z'
+status: DECLARED
+scope: synthetic bounded proposal
+source_refs: []
+current_gate: BROKER_DRY_RUN_ONLY
+next_action: review
+artifact_refs:
+- id: replacement
+  type: local_file
+  path: ARTIFACTS/replacement.txt
+  sha256: 16d417071faaa57e882e7042f2c489186ff4af717f4691e01ac649f88bd102d3
+  required: true
+proposal_profile:
+  schema: gmi.proposal_profile.v1
+  repository: GBOGEB/GEMINI
+  base_sha: '1111111111111111111111111111111111111111'
+  head_sha: '2222222222222222222222222222222222222222'
+  changes:
+  - op: modify
+    path: docs/report.txt
+    artifact_path: ARTIFACTS/replacement.txt
+    base_blob: 4cb29ea38f70d7c61b2a3a25b02e3bdf44905402
