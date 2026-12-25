@@ -42,7 +42,7 @@ import yaml
 
 from src.drive_ingress import DriveIngressError
 from src.drive_materialize import check_target
-from src.handover_batch import build_batch_census, load_ledger
+from src.handover_batch import build_batch_census, load_ledger, superseded_digests
 from src.handover_package import (
     PACKAGE_VERDICTS,
     _load_yaml,
@@ -726,6 +726,10 @@ def broker_workspace(
                 )
             else:
                 row.update(action="SKIP", broker_verdict="ACCEPT", reasons=["ALREADY_BROKERED: same session and digest"])
+        elif state == "CHANGED" and entry["manifest_digest"] in superseded_digests(prior_sessions.get(session_id)):
+            row["reasons"] = [
+                "SUPERSEDED_REPLAY: this session already replaced this package; send new work as a new revision"
+            ]
         elif state in PLANNABLE_STATES:
             evaluation = evaluate_proposal(workspace / entry["package"], repo, head_sha, repo_name)
             row.update(
