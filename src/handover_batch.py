@@ -5,14 +5,31 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any
 
 from src.handover_package import validate_package
 
+SUPERSEDED_KEY = "superseded_manifest_digests"
+_DIGEST = re.compile(r"[0-9a-f]{64}\Z")
+
 
 def _idempotency_key(session_id: str, manifest_digest: str) -> str:
     return hashlib.sha256(f"{session_id}|{manifest_digest}".encode()).hexdigest()
+
+
+def superseded_digests(session: Any) -> list[str]:
+    """Digests this session has already replaced. Entries from older ledgers have none.
+
+    A damaged history raises, so a replay can never pass because the record was unreadable.
+    """
+    if not isinstance(session, dict) or SUPERSEDED_KEY not in session:
+        return []
+    history = session[SUPERSEDED_KEY]
+    if not isinstance(history, list) or not all(isinstance(d, str) and _DIGEST.match(d) for d in history):
+        raise TypeError(f"ledger {SUPERSEDED_KEY} must be a list of SHA-256 digests")
+    return list(history)
 
 
 def load_ledger(path: Path | None) -> dict[str, Any]:
@@ -136,6 +153,13 @@ def build_batch_census(workspace: Path, prior_ledger: dict[str, Any] | None = No
                 "idempotency_key": entry["idempotency_key"],
                 "package_verdict": entry["package_verdict"],
             }
+            prior = prior_sessions.get(entry["session_id"])
+            history = superseded_digests(prior)
+            prior_digest = prior.get("manifest_digest") if isinstance(prior, dict) else None
+            if isinstance(prior_digest, str) and prior_digest not in {entry["manifest_digest"], *history}:
+                history.append(prior_digest)
+            if history:
+                updated_sessions[entry["session_id"]][SUPERSEDED_KEY] = history
 
     identity_material = [
         entry["idempotency_key"]

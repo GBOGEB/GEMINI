@@ -2,7 +2,6 @@
   "schema": "gmi.w2.source_run_corpus.v1",
   "authority_transfer": false,
   "owner_signed": false,
-  "changed_replay_owner_decision": "PENDING",
   "provenance": "Written by each PR's own test helper at the pinned head, executed 2026-12-25. Real historical code output, not packages an owner sent.",
   "packages": {
     "pr41": {
@@ -31,5 +30,10 @@
         "GMI-TEST-PROPOSAL/MANIFEST/manifest.yaml": "093ba50245055954ca755e85032eefe668ba5d532117631d57ca3d3d74fe515e"
       }
     }
+  },
+  "owner_decisions": {
+    "date": "2026-12-25",
+    "W-01": "REJECT_PR41_WIRE_PERMANENTLY",
+    "R-01": "REJECT_SUPERSEDED_REPLAY"
   }
 }

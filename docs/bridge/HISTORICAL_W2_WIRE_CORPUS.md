@@ -23,9 +23,16 @@ The fixture set is intentionally standalone and must not alter `src/proposal_bro
 |---|---|---|
 | #41 package | `CLEAN` | `REJECT` / `AMBIGUOUS_LEGACY_PROFILE` |
 | #40 package | not run | parses as canonical |
-| Same session, changed digest | `HOLD` / `SESSION_REUSE_OR_INVALID_IDEMPOTENCY` | `PLAN` |
+| Same session, new digest | `HOLD` / `SESSION_REUSE_OR_INVALID_IDEMPOTENCY` | `PLAN` |
 | Latest package resent | `NOOP_DUPLICATE` (by source reading) | `SKIP` |
-| A, then B, then old A resent; B not merged | `HOLD` (by source reading) | **`PLAN`, superseding B** |
-| Same, after B is merged | not run | `REJECT` / `CONFLICT` |
+| A, then B, then old A resent; B not merged | `HOLD` (by source reading) | `REJECT` / `SUPERSEDED_REPLAY` (was `PLAN`, superseding B) |
+| Same, after B is merged | not run | `REJECT` / `SUPERSEDED_REPLAY` (`CONFLICT` with an older ledger) |
 
-**Known gap for decision R-01.** The ledger keeps only the latest digest per session, so the broker cannot tell an old package from a new revision. The effect today is limited to an offline draft plan: nothing is pushed. R-01 Option A ("no automatic resurrection of prior work") is therefore not what the current code does; choosing it needs a broker change that remembers superseded digests and rejects them.
+### Owner decisions, 2026-12-25
+
+- **W-01:** `profile: gmi.proposal_profile.v1` plus `proposal:` is the only v1 wire. The #41 `proposal_profile:` shape stays rejected permanently, with no conversion.
+- **R-01:** a package that its session has already replaced is rejected when it is sent again.
+
+These settle items 1 and 2 of "Owner decisions necessary" above. The ledger now keeps `superseded_manifest_digests` per session, and the broker rejects any digest in it.
+
+**Limits.** Replacements made before this change are not in older ledgers, so they cannot be recognised. Identity is the manifest digest: old content sent with an edited manifest counts as a new revision, and it still gets the base, conflict and human-review checks.

@@ -106,6 +106,7 @@ states. There is no second ledger.
 |---|---|
 | `NEW` | Evaluate and plan |
 | `CHANGED` | Evaluate and plan; the plan records `supersedes_manifest_digest` |
+| `CHANGED`, but this session already replaced that digest | `REJECT` (`SUPERSEDED_REPLAY`); the ledger is not changed |
 | `UNCHANGED` | `SKIP` (already brokered); no new plan |
 | `DUPLICATE` | `REJECT` every package with that session ID |
 | `INVALID` | `REJECT` |

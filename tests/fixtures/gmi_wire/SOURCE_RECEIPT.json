@@ -4,7 +4,7 @@
     "pr": 40,
     "source_head_sha": "d875206aa51bf7617edd528e3677d085bbb2f5a7"
   },
-  "changed_replay_owner_decision": "PENDING",
+  "changed_replay_owner_decision": "REJECT_SUPERSEDED_REPLAY",
   "claims": [
     "W2_SCHEMA_SHAPE_NEGATIVE",
     "W2_CANONICAL_ARTIFACT_PARSE",
