@@ -34,9 +34,20 @@ This PR changes **only the public, fail-closed metadata gate and its regression 
 
 - v4 has one more chat than v3 in Tranche C and one more in Tranche E. Neither file says where they came from.
 - v4 also moved chats from "safe" to "verify local first". The v3 "safe to delete" list is therefore superseded and must not be used.
-- The v4 "local existence audit" does not audit: it prints 8 file names and never tests whether they exist, and 8 names cannot cover 19 flagged chats.
-- Seven of the 8 names point at `DOCX_RTM_Automation` or `Q_engineering_tools`. None is in any branch, PR head or past commit of those repositories. The eighth names `dmaic-lossless-core`, which does not resolve under `GBOGEB`.
-- Local disks were not searched. Until the files are found there, treat the chats that hold this code as possibly the **only copy**.
+- The v4 "local existence audit" prints 8 file names and never tests whether they exist. The private v4.1 pack replaces it with a ledger of all 19 chats and a script that does check. Use that one.
+
+### Where the 19 "verify local" chats stand
+
+Google Drive and the owner's repositories were searched on 2026-12-25. Local disks were not.
+
+| Result | Chats |
+|---|---:|
+| Named file found | 7 |
+| Same function found under a new name | 2 |
+| Possible match, owner must confirm | 5 |
+| Not found | 5 |
+
+No chat was compared with the file found for it. For the 5 not found, the chat may be the **only copy**.
 
 This settles the arithmetic only. Chat identity remains unproved and the deletion-eligible count remains **zero**.
 

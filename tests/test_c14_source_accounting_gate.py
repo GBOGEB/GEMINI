@@ -57,10 +57,12 @@ class C14SourceAccountingGateTests(unittest.TestCase):
             t: recount["v4_per_tranche"][t]["unique"] - recount["v3_per_tranche"][t]["unique"] for t in "ABCDEFGH"}
         self.assertEqual({t: n for t, n in added.items() if n}, recount["unexplained_v3_to_v4_additions"])
 
-    def test_missing_local_files_keep_deletion_at_zero(self):
+    def test_finding_files_does_not_make_a_chat_deletable(self):
         check = self.data["recount_20261225"]["verify_local_check"]
-        self.assertEqual(check["files_found"], 0)
-        self.assertFalse(check["handover_script_tests_existence"])
+        self.assertEqual(sum(check["chats_by_result"].values()), check["chats_flagged"])
+        self.assertEqual(check["chats_flagged"], self.data["counts"]["verify_local_declared"])
+        self.assertGreater(check["chats_by_result"]["not_found"], 0)
+        self.assertEqual(check["chat_content_compared"], 0)
         self.assertEqual(self.data["counts"]["deletion_eligible"], 0)
 
 if __name__ == "__main__":
