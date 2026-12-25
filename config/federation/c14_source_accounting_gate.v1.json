@@ -33,5 +33,139 @@
     "session_reconstruction": "GBOGEB/pipeline-automation-hub#1230",
     "engineering_rfi": "GBOGEB/cryoplant-project#2334"
   },
-  "disposition": "SOURCE_ACCOUNTING_HOLD_LOSSLESS_NOT_VERIFIED"
+  "disposition": "SOURCE_ACCOUNTING_HOLD_LOSSLESS_NOT_VERIFIED",
+  "recount_20261225": {
+    "method": "Row-by-row recount of the two private handover tables. Counts only; still derived accounting, not chat identity.",
+    "v3_per_tranche": {
+      "A": {
+        "unique": 15,
+        "safe": 13,
+        "verify_local": 0,
+        "keep_or_hold": 2
+      },
+      "B": {
+        "unique": 10,
+        "safe": 9,
+        "verify_local": 0,
+        "keep_or_hold": 1
+      },
+      "C": {
+        "unique": 15,
+        "safe": 15,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      },
+      "D": {
+        "unique": 18,
+        "safe": 17,
+        "verify_local": 0,
+        "keep_or_hold": 1
+      },
+      "E": {
+        "unique": 19,
+        "safe": 19,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      },
+      "F": {
+        "unique": 20,
+        "safe": 20,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      },
+      "G": {
+        "unique": 21,
+        "safe": 21,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      },
+      "H": {
+        "unique": 18,
+        "safe": 18,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      }
+    },
+    "v3_headline_declared": {
+      "unique": 134,
+      "safe": 131,
+      "keep_or_hold": 3
+    },
+    "v4_per_tranche": {
+      "A": {
+        "sidebar_rows": 15,
+        "unique": 15,
+        "safe": 8,
+        "verify_local": 5,
+        "keep_or_hold": 2
+      },
+      "B": {
+        "sidebar_rows": 10,
+        "unique": 10,
+        "safe": 7,
+        "verify_local": 2,
+        "keep_or_hold": 1
+      },
+      "C": {
+        "sidebar_rows": 16,
+        "unique": 16,
+        "safe": 11,
+        "verify_local": 4,
+        "keep_or_hold": 1
+      },
+      "D": {
+        "sidebar_rows": 20,
+        "unique": 18,
+        "safe": 14,
+        "verify_local": 3,
+        "keep_or_hold": 1
+      },
+      "E": {
+        "sidebar_rows": 20,
+        "unique": 20,
+        "safe": 19,
+        "verify_local": 1,
+        "keep_or_hold": 0
+      },
+      "F": {
+        "sidebar_rows": 21,
+        "unique": 20,
+        "safe": 19,
+        "verify_local": 1,
+        "keep_or_hold": 0
+      },
+      "G": {
+        "sidebar_rows": 21,
+        "unique": 21,
+        "safe": 21,
+        "verify_local": 0,
+        "keep_or_hold": 0
+      },
+      "H": {
+        "sidebar_rows": 18,
+        "unique": 18,
+        "safe": 15,
+        "verify_local": 3,
+        "keep_or_hold": 0
+      }
+    },
+    "unexplained_v3_to_v4_additions": {
+      "C": 1,
+      "E": 1
+    },
+    "verify_local_check": {
+      "chats_flagged": 19,
+      "files_named_in_handover": 8,
+      "handover_script_tests_existence": false,
+      "files_found": 0,
+      "searched": [
+        "GBOGEB/DOCX_RTM_Automation: all branches, PR heads and history",
+        "GBOGEB/Q_engineering_tools: all branches, PR heads and history"
+      ],
+      "unresolved_repository_names": [
+        "dmaic-lossless-core"
+      ],
+      "local_disks_searched": false
+    }
+  }
 }

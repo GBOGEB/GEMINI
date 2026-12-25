@@ -25,6 +25,21 @@ The private v4.0 set contains three raw file snapshots with computed local SHA-2
 
 This PR changes **only the public, fail-closed metadata gate and its regression tests**. It must not include private Drive IDs, chat titles, controlled QPS technical requirements, raw archive bytes or user paths.
 
+## Recount, 2026-12-25
+
+| Source | Rows add up to | Headline says | Result |
+|---|---|---|---|
+| v3 table | 136 unique: 132 safe, 4 hold | 134 / 131 / 3 | Headline is wrong |
+| v4 table | 141 sidebar rows, 138 unique: 114 safe, 19 verify, 5 hold | the same | Internally consistent |
+
+- v4 has one more chat than v3 in Tranche C and one more in Tranche E. Neither file says where they came from.
+- v4 also moved chats from "safe" to "verify local first". The v3 "safe to delete" list is therefore superseded and must not be used.
+- The v4 "local existence audit" does not audit: it prints 8 file names and never tests whether they exist, and 8 names cannot cover 19 flagged chats.
+- Seven of the 8 names point at `DOCX_RTM_Automation` or `Q_engineering_tools`. None is in any branch, PR head or past commit of those repositories. The eighth names `dmaic-lossless-core`, which does not resolve under `GBOGEB`.
+- Local disks were not searched. Until the files are found there, treat the chats that hold this code as possibly the **only copy**.
+
+This settles the arithmetic only. Chat identity remains unproved and the deletion-eligible count remains **zero**.
+
 ## Admission controls
 
 - [x] Public-safe source accounting contract

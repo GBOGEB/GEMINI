@@ -33,5 +33,35 @@ class C14SourceAccountingGateTests(unittest.TestCase):
             self.assertNotIn(bad, raw)
         self.assertNotIn("source_contents", self.data)
 
+    def test_recount_rows_add_up_and_v3_headline_does_not(self):
+        recount = self.data["recount_20261225"]
+        totals = {}
+        for version in ("v3_per_tranche", "v4_per_tranche"):
+            rows = recount[version]
+            self.assertEqual(list(rows), list("ABCDEFGH"))
+            for row in rows.values():
+                self.assertEqual(row["unique"], row["safe"] + row["verify_local"] + row["keep_or_hold"])
+            totals[version] = {
+                key: sum(row[key] for row in rows.values())
+                for key in ("unique", "safe", "verify_local", "keep_or_hold")
+            }
+        self.assertEqual(totals["v3_per_tranche"], {"unique": 136, "safe": 132, "verify_local": 0, "keep_or_hold": 4})
+        self.assertNotEqual(totals["v3_per_tranche"]["unique"], recount["v3_headline_declared"]["unique"])
+        c = self.data["counts"]
+        self.assertEqual(totals["v4_per_tranche"], {
+            "unique": c["unique_chats_declared"], "safe": c["safe_candidates_declared"],
+            "verify_local": c["verify_local_declared"], "keep_or_hold": c["keep_or_hold_declared"]})
+        self.assertEqual(
+            sum(row["sidebar_rows"] for row in recount["v4_per_tranche"].values()), c["sidebar_rows_declared"])
+        added = {
+            t: recount["v4_per_tranche"][t]["unique"] - recount["v3_per_tranche"][t]["unique"] for t in "ABCDEFGH"}
+        self.assertEqual({t: n for t, n in added.items() if n}, recount["unexplained_v3_to_v4_additions"])
+
+    def test_missing_local_files_keep_deletion_at_zero(self):
+        check = self.data["recount_20261225"]["verify_local_check"]
+        self.assertEqual(check["files_found"], 0)
+        self.assertFalse(check["handover_script_tests_existence"])
+        self.assertEqual(self.data["counts"]["deletion_eligible"], 0)
+
 if __name__ == "__main__":
     unittest.main()
