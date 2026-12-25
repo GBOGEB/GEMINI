@@ -25,6 +25,32 @@ The private v4.0 set contains three raw file snapshots with computed local SHA-2
 
 This PR changes **only the public, fail-closed metadata gate and its regression tests**. It must not include private Drive IDs, chat titles, controlled QPS technical requirements, raw archive bytes or user paths.
 
+## Recount, 2026-12-25
+
+| Source | Rows add up to | Headline says | Result |
+|---|---|---|---|
+| v3 table | 136 unique: 132 safe, 4 hold | 134 / 131 / 3 | Headline is wrong |
+| v4 table | 141 sidebar rows, 138 unique: 114 safe, 19 verify, 5 hold | the same | Internally consistent |
+
+- v4 has one more chat than v3 in Tranche C and one more in Tranche E. Neither file says where they came from.
+- v4 also moved chats from "safe" to "verify local first". The v3 "safe to delete" list is therefore superseded and must not be used.
+- The v4 "local existence audit" prints 8 file names and never tests whether they exist. The private v4.1 pack replaces it with a ledger of all 19 chats and a script that does check. Use that one.
+
+### Where the 19 "verify local" chats stand
+
+Google Drive and the owner's repositories were searched on 2026-12-25. Local disks were not.
+
+| Result | Chats |
+|---|---:|
+| Named file found | 7 |
+| Same function found under a new name | 2 |
+| Possible match, owner must confirm | 5 |
+| Not found | 5 |
+
+No chat was compared with the file found for it. For the 5 not found, the chat may be the **only copy**.
+
+This settles the arithmetic only. Chat identity remains unproved and the deletion-eligible count remains **zero**.
+
 ## Admission controls
 
 - [x] Public-safe source accounting contract
