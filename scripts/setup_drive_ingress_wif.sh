@@ -9,7 +9,9 @@ REPO_ID="1255477343"          # stable numeric ID; a renamed or re-created repo 
 OWNER_ID="202350393"
 WORKFLOW_REF="GBOGEB/GEMINI/.github/workflows/drive_ingress.yml@refs/heads/main"
 FOLDER_ID="1FnbajqBiIjL6Y4-_7tE1D515fNWvHsu3"
-POOL="github"
+# Dedicated pool. Google binds the service account to a pool and an attribute, not to one
+# provider, so any other provider in a shared pool could reach the same account.
+POOL="gemini-drive-ingress"
 PROVIDER="gemini-drive-ingress"
 SA_NAME="gemini-drive-reader"
 
@@ -50,7 +52,16 @@ exists gcloud iam service-accounts describe "$SA_EMAIL" --project "$PROJECT" ||
 
 exists gcloud iam workload-identity-pools describe "$POOL" --project "$PROJECT" --location global ||
   run gcloud iam workload-identity-pools create "$POOL" --project "$PROJECT" --location global \
-    --display-name "GitHub Actions"
+    --display-name "GEMINI Drive ingress only"
+
+# Refuse a pool that holds any other provider: its identities would share the binding below.
+if [[ "$MODE" == "--apply" ]]; then
+  OTHERS="$(gcloud iam workload-identity-pools providers list --project "$PROJECT" --location global \
+    --workload-identity-pool "$POOL" --show-deleted --format='value(name.basename())')" \
+    || fail "cannot list the providers in pool $POOL"
+  OTHERS="$(printf '%s\n' "$OTHERS" | grep -vxF -e "$PROVIDER" -e '' || true)"
+  [[ -z "$OTHERS" ]] || fail "pool $POOL also holds: ${OTHERS//$'\n'/, }; use a dedicated pool"
+fi
 
 PROVIDER_ARGS=("$PROVIDER" --project "$PROJECT" --location global --workload-identity-pool "$POOL"
   --issuer-uri "https://token.actions.githubusercontent.com"

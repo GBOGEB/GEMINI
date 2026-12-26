@@ -39,7 +39,9 @@ No long-lived Google service-account key is required or expected.
 
 You need `gcloud` signed in with IAM admin rights on the project, and `gh` signed in with admin rights on this repository. Trust is limited by numeric repository and owner ID **and** to `drive_ingress.yml` on `main`, so other workflows, branches and repositories cannot use it. Because of that, start the proof run from `main`.
 
-The script has been tested in plan mode only. `--apply` has not been run against a real project.
+The script uses its own pool, `gemini-drive-ingress`. Google grants access to everything in a pool that matches the attribute, not to one provider, so the script stops if that pool holds any other provider.
+
+Tests cover plan mode, and `--apply` with stand-in `gcloud` and `gh` commands. It has not been run against a real project.
 
 ## Google-side requirements
 

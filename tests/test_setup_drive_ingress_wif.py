@@ -52,6 +52,39 @@ def test_script_matches_the_workflow_and_never_makes_a_key() -> None:
     assert "keys create" not in SCRIPT.read_text(encoding="utf-8")
 
 
+def _apply_with_fake_gcloud(tmp_path: Path, providers: str) -> tuple[subprocess.CompletedProcess, str]:
+    """Run --apply against stub gcloud and gh commands that only log what they were asked to do."""
+    log = tmp_path / "calls.log"
+    (tmp_path / "gcloud").write_text(
+        "#!/bin/bash\n"
+        f'echo "gcloud $*" >> "{log}"\n'
+        'case "$*" in\n'
+        '  "projects describe"*) echo 123456789 ;;\n'
+        f'  *"providers list"*) printf "{providers}" ;;\n'
+        "esac\n", encoding="utf-8")
+    (tmp_path / "gh").write_text(f'#!/bin/bash\necho "gh $*" >> "{log}"\n', encoding="utf-8")
+    for name in ("gcloud", "gh"):
+        (tmp_path / name).chmod(0o755)
+    result = subprocess.run(
+        ["/bin/bash", str(SCRIPT), "demo-project-1", "--apply"], capture_output=True, text=True, check=False,
+        env={"PATH": f"{tmp_path}:/usr/bin:/bin"},
+    )
+    return result, log.read_text(encoding="utf-8")
+
+
+def test_apply_uses_a_dedicated_pool(tmp_path: Path) -> None:
+    result, calls = _apply_with_fake_gcloud(tmp_path, "gemini-drive-ingress\\n")
+    assert result.returncode == 0, result.stderr
+    assert "workloadIdentityPools/gemini-drive-ingress/attribute.repository_id/1255477343" in calls
+    assert "workloadIdentityPools/github/" not in calls
+
+
+def test_apply_stops_before_the_binding_if_the_pool_is_shared(tmp_path: Path) -> None:
+    result, calls = _apply_with_fake_gcloud(tmp_path, "gemini-drive-ingress\\nother-github\\n")
+    assert result.returncode == 2 and "other-github" in result.stderr
+    assert "add-iam-policy-binding" not in calls and "variable set" not in calls
+
+
 @pytest.mark.parametrize("args", [(), ("Bad Project",), ("demo-project-1", "--aply")])
 def test_bad_arguments_stop_before_any_step(args: tuple) -> None:
     result = _run(*args)
