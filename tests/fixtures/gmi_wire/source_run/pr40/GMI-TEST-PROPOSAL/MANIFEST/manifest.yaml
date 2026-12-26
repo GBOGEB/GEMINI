@@ -1,0 +1,24 @@
+schema_version: 1
+session_id: GMI-TEST-PROPOSAL
+source_agent: gemini-in-drive
+generated_at: '2026-11-09T00:00:00Z'
+status: DECLARED
+scope: R2-W2 proposal test
+source_refs: []
+artifact_refs:
+- id: chg-0
+  type: local_file
+  path: CHANGES/change_0.txt
+  sha256: fa5dc15d5db6da832283741473d1b25216eceb8be29835aee6f969fd8cfae140
+current_gate: BROKER_DRY_RUN
+next_action: broker
+profile: gmi.proposal_profile.v1
+proposal:
+  repo: GBOGEB/DEMO
+  base_sha: 0817bb829bc46ea06a1cca606a93b5db5757346e
+  intent: Tidy the README.
+  changes:
+  - path: README.md
+    base_blob: 1dcad182b3a907e82df165e045f28d5fa94db6c5
+    mode: replace
+    artifact_ref: chg-0
