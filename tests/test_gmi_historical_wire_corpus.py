@@ -82,7 +82,7 @@ def test_changed_session_digest_is_observable_but_not_owner_permission():
     changed['proposal']['intent'] = 'A separately edited proposal for the same session'
     assert canonical['session_id'] == changed['session_id']
     assert canonical_manifest_digest(canonical) != canonical_manifest_digest(changed)
-    assert _manifest('SOURCE_RECEIPT.json')['changed_replay_owner_decision'] == 'PENDING'
+    assert _manifest('SOURCE_RECEIPT.json')['changed_replay_owner_decision'] == 'REJECT_SUPERSEDED_REPLAY'
 
 
 def test_fixture_artifact_sha_is_explicit_not_git_oid():

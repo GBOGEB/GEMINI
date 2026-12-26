@@ -14,3 +14,25 @@
 3. Bind one owner-approved wire/version contract to the observed exact-source native W1 snapshot, W2 corpus, GEMINI main protection and independent review. Record the source evidence in issue #44 and the Hub B09/B26 ledger.
 
 The fixture set is intentionally standalone and must not alter `src/proposal_broker.py`, `src/handover_batch.py`, Google Drive ACL, GitHub protection or any default branch. `formal_credit_delta=0`, `authority_transfer=false`, `hosted_IC3=false`, `merge_admission=HOLD`.
+
+## Source-run corpus and replay results (2026-12-25)
+
+`tests/fixtures/gmi_wire/source_run/` holds two packages written by the real historical code: #41 at `e8481490` and #40 at `d875206a`, each through its own test helper. `SOURCE_RUN_RECEIPT.json` pins the source blobs, file SHA-256 values, manifest digests and the verdict each version gave. They are real code output, not packages an owner sent.
+
+| Case | #41 code | Current broker |
+|---|---|---|
+| #41 package | `CLEAN` | `REJECT` / `AMBIGUOUS_LEGACY_PROFILE` |
+| #40 package | not run | parses as canonical |
+| Same session, new digest | `HOLD` / `SESSION_REUSE_OR_INVALID_IDEMPOTENCY` | `PLAN` |
+| Latest package resent | `NOOP_DUPLICATE` (by source reading) | `SKIP` |
+| A, then B, then old A resent; B not merged | `HOLD` (by source reading) | `REJECT` / `SUPERSEDED_REPLAY` (was `PLAN`, superseding B) |
+| Same, after B is merged | not run | `REJECT` / `SUPERSEDED_REPLAY` (`CONFLICT` with an older ledger) |
+
+### Owner decisions, 2026-12-25
+
+- **W-01:** `profile: gmi.proposal_profile.v1` plus `proposal:` is the only v1 wire. The #41 `proposal_profile:` shape stays rejected permanently, with no conversion.
+- **R-01:** a package that its session has already replaced is rejected when it is sent again.
+
+These settle items 1 and 2 of "Owner decisions necessary" above. The ledger now keeps `superseded_manifest_digests` per session, and the broker rejects any digest in it.
+
+**Limits.** Replacements made before this change are not in older ledgers, so they cannot be recognised. Identity is the manifest digest: old content sent with an edited manifest counts as a new revision, and it still gets the base, conflict and human-review checks.

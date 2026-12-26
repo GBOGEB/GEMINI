@@ -31,3 +31,7 @@ source-agent claims are verified.
 
 This verdict remains separate from IC3 transport/authentication evidence and from
 QPS engineering/release authority.
+
+## Superseded digests
+
+When a session's digest changes, the updated ledger adds the replaced digest to that session's `superseded_manifest_digests`. The field is absent until something is replaced, so older ledgers stay valid. A damaged list stops the run. The census only records this history; the proposal broker uses it to reject replays (`PROPOSAL_BROKER.md`).

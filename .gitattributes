@@ -1,0 +1,2 @@
+# Byte-pinned fixtures: SHA-256 values are recorded in SOURCE_RUN_RECEIPT.json.
+tests/fixtures/gmi_wire/source_run/** -text
